@@ -18,7 +18,7 @@ def S(t,v):
  p=L.index(max(L))
  if 0<p<b-1:
   B=M(L[:p-1]+L[p+2:]);c=min(.4,max(.25,3.7*s))
-  if L[p]-B>c and M(L[-2:])-B<(L[p]-B)/2:
+  if L[p]-B>c and M(L[-2:])-B<(L[p]-B)/2 and L[p-1]+L[p+1]>L[p]+B:
    q=[T[i]for i in range(m)if A[i]>B+c and abs(T[i]-C[p])<16]
    if len(q)>2 and q[-1]-q[0]>=1:return"spike_recovery",q[0]
  si=max(range(2,b-1),key=lambda i:abs(M(L[i:])-M(L[:i])))
@@ -29,7 +29,7 @@ def S(t,v):
  q=[T[i]for i in range(m)if T[i]>=dt and A[i]>base+r]
  if 2<=len(q)<=5 and T[-1]-q[0]<7:return W,None
  gn=L[-1]-L[dep]
- if gn/max(1,C[-1]-dt)>.01 or (P>200 and gn>max(.35,5.5*s)):
+ if gn>.2 and gn/max(1,C[-1]-dt)>.005 or P>200 and gn>max(.35,5.5*s):
   D=e(L[dep]);sl=(e(L[dep+2])-D)/(C[dep+2]-C[dep]);o=dt-(D-e(base))/sl if sl>0 else dt
   return"sustained_rise",o
  ha=base+.5*dr;on=next((T[i]for i in range(m)if T[i]>=dt and M(A[i:i+3])>ha),dt)
